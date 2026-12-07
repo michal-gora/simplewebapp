@@ -1,0 +1,21 @@
+# Idea Board
+
+A dependency-free HTML/CSS/JavaScript idea board. It supports adding and editing ideas, voting and ranked sorting, searchable tags, notes, attachments, and browser persistence with `localStorage`.
+
+## Preview
+
+From the repository root, run a local HTTP server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open <http://127.0.0.1:8000> in a browser.
+
+## Use
+
+1. Click **New idea**, enter a title and optional details, tags, or attachment, then save.
+2. Use the arrow vote button to toggle a vote.
+3. Rank with **Top voted**, sort by **Newest** or title, or search the board.
+4. Use **Notes** to add persistent notes and **Edit** to update an idea.
+5. Attachments are stored in the browser; files larger than 2 MB are rejected.

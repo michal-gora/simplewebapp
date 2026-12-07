@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idea Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Team workspace</p>
+        <h1>Idea Board</h1>
+      </div>
+      <button id="newIdeaBtn" class="primary" type="button">+ New idea</button>
+    </header>
+
+    <section class="controls" aria-label="Idea board controls">
+      <label class="search">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Search ideas or tags">
+      </label>
+      <label>
+        <span>Sort</span>
+        <select id="sortSelect">
+          <option value="votes">Top voted</option>
+          <option value="newest">Newest</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="ideaGrid" class="idea-grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="ideaDialog">
+    <form id="ideaForm" method="dialog">
+      <div class="dialog-header">
+        <h2 id="dialogTitle">New idea</h2>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close">×</button>
+      </div>
+      <input id="ideaId" type="hidden">
+      <label>Title <input id="ideaTitle" required maxlength="80" placeholder="A clear, memorable title"></label>
+      <label>Description <textarea id="ideaDescription" rows="4" maxlength="600" placeholder="What is the idea?"></textarea></label>
+      <label>Tags <input id="ideaTags" maxlength="120" placeholder="design, quick win"></label>
+      <label>Attachment <input id="ideaAttachment" type="file"></label>
+      <div id="attachmentPreview"></div>
+      <div class="dialog-actions">
+        <button id="cancelBtn" class="secondary" value="cancel" type="submit">Cancel</button>
+        <button class="primary" value="default" type="submit">Save idea</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="notesDialog">
+    <form id="notesForm" method="dialog">
+      <div class="dialog-header">
+        <h2>Idea notes</h2>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close">×</button>
+      </div>
+      <input id="notesIdeaId" type="hidden">
+      <label>Notes <textarea id="ideaNotes" rows="10" maxlength="2000" placeholder="Capture feedback and decisions…"></textarea></label>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel" type="submit">Cancel</button>
+        <button class="primary" value="default" type="submit">Save notes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
