@@ -11,9 +11,12 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">Team workspace</p>
-        <h1>Idea Board</h1>
+        <h1 id="boardTitleHeading">Idea Board</h1>
       </div>
-      <button id="newIdeaBtn" class="primary" type="button">+ New idea</button>
+      <div class="board-header-actions">
+        <button id="editBoardTitleBtn" class="secondary" type="button" aria-haspopup="dialog">Edit board title</button>
+        <button id="newIdeaBtn" class="primary" type="button">+ New idea</button>
+      </div>
     </header>
 
     <section class="controls" aria-label="Idea board controls">
@@ -49,6 +52,21 @@
       <div class="dialog-actions">
         <button id="cancelBtn" class="secondary" type="button">Cancel</button>
         <button class="primary" value="default" type="submit">Save idea</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="boardTitleDialog">
+    <form id="boardTitleForm">
+      <div class="dialog-header">
+        <h2>Edit board title</h2>
+        <button id="closeBoardTitleBtn" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <label>Board title <input id="boardTitleInput" required maxlength="80" placeholder="Idea Board"></label>
+      <div class="dialog-actions">
+        <button id="resetBoardTitleBtn" class="secondary" type="button">Reset</button>
+        <button id="cancelBoardTitleBtn" class="secondary" type="button">Cancel</button>
+        <button class="primary" type="submit">Save title</button>
       </div>
     </form>
   </dialog>

@@ -22,6 +22,7 @@ body {
 
 .app { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.board-header-actions { display: flex; align-items: center; gap: 8px; }
 .eyebrow { margin: 0 0 4px; color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
 h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); }
 
@@ -93,6 +94,7 @@ dialog form { display: grid; gap: 15px; padding: 22px; }
 
 @media (max-width: 620px) {
   .app { padding: 20px 14px 48px; }
-  .topbar { align-items: flex-end; }
+  .topbar { align-items: flex-end; gap: 12px; }
+  .board-header-actions { flex-wrap: wrap; justify-content: flex-end; }
   .controls { grid-template-columns: 1fr; }
 }

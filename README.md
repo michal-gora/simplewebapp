@@ -8,6 +8,7 @@ From the repository root, run a local HTTP server:
 
 node tests/card-layout.test.js
 node tests/star-rating.test.js
+node tests/board-title.test.js
 ```bash
 python3 -m http.server 8000
 ```

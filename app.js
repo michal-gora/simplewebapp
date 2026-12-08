@@ -1,4 +1,6 @@
 const STORAGE_KEY = "idea-board-v1";
+const BOARD_TITLE_KEY = "idea-board-title-v1";
+const DEFAULT_BOARD_TITLE = "Idea Board";
 
 let ideas = loadIdeas();
 let pendingAttachment = null;
@@ -8,6 +10,33 @@ const ideaDialog = document.querySelector("#ideaDialog");
 const ideaForm = document.querySelector("#ideaForm");
 const searchInput = document.querySelector("#searchInput");
 const sortSelect = document.querySelector("#sortSelect");
+const boardTitleHeading = document.querySelector("#boardTitleHeading");
+const boardTitleDialog = document.querySelector("#boardTitleDialog");
+const boardTitleForm = document.querySelector("#boardTitleForm");
+const boardTitleInput = document.querySelector("#boardTitleInput");
+
+function loadBoardTitle() {
+  try {
+    const stored = localStorage.getItem(BOARD_TITLE_KEY);
+    const title = typeof stored === "string" ? stored.trim() : "";
+    return title || DEFAULT_BOARD_TITLE;
+  } catch {
+    return DEFAULT_BOARD_TITLE;
+  }
+}
+
+let boardTitle = loadBoardTitle();
+
+function applyBoardTitle(title) {
+  boardTitle = typeof title === "string" && title.trim() ? title.trim() : DEFAULT_BOARD_TITLE;
+  boardTitleHeading.textContent = boardTitle;
+  document.title = boardTitle;
+  try {
+    localStorage.setItem(BOARD_TITLE_KEY, boardTitle);
+  } catch {}
+}
+
+applyBoardTitle(boardTitle);
 
 function loadIdeas() {
   try {
@@ -132,6 +161,23 @@ function showAttachmentPreview(attachment) {
 }
 
 document.querySelector("#newIdeaBtn").addEventListener("click", () => openIdeaDialog());
+document.querySelector("#editBoardTitleBtn").addEventListener("click", () => {
+  boardTitleInput.value = boardTitle;
+  boardTitleDialog.showModal();
+  boardTitleInput.focus();
+});
+document.querySelector("#closeBoardTitleBtn").addEventListener("click", () => boardTitleDialog.close());
+document.querySelector("#cancelBoardTitleBtn").addEventListener("click", () => boardTitleDialog.close());
+document.querySelector("#resetBoardTitleBtn").addEventListener("click", () => {
+  applyBoardTitle(DEFAULT_BOARD_TITLE);
+  boardTitleDialog.close();
+});
+boardTitleForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!boardTitleForm.reportValidity()) return;
+  applyBoardTitle(boardTitleInput.value);
+  boardTitleDialog.close();
+});
 
 function closeIdeaDialog() {
   pendingAttachment = null;
