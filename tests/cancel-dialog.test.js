@@ -14,5 +14,8 @@ assert.match(js, /#cancelBtn"\)\.addEventListener\("click", closeIdeaDialog/,
   "Cancel must have an explicit close handler");
 assert.match(js, /#closeIdeaBtn"\)\.addEventListener\("click", closeIdeaDialog/,
   "× must have an explicit close handler");
+assert.doesNotMatch(html, /id="ideaTitle"|id="ideaDescription"/,
+  "Separate title and description fields must be removed");
+assert.match(html, /id="ideaContent"[^>]*required/, "Combined idea content field must be required");
 
 console.log("PASS: Cancel and × close outside form submission and do not save");
