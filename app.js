@@ -97,6 +97,14 @@ function showAttachmentPreview(attachment) {
 
 document.querySelector("#newIdeaBtn").addEventListener("click", () => openIdeaDialog());
 
+function closeIdeaDialog() {
+  pendingAttachment = null;
+  ideaDialog.close();
+}
+
+document.querySelector("#cancelBtn").addEventListener("click", closeIdeaDialog);
+document.querySelector("#closeIdeaBtn").addEventListener("click", closeIdeaDialog);
+
 ideaForm.addEventListener("submit", event => {
   const submitter = event.submitter;
   if (submitter?.value === "cancel") return;

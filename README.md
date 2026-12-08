@@ -19,3 +19,11 @@ Open <http://127.0.0.1:8000> in a browser.
 3. Rank with **Top voted**, sort by **Newest** or title, or search the board.
 4. Use **Notes** to add persistent notes and **Edit** to update an idea.
 5. Attachments are stored in the browser; files larger than 2 MB are rejected.
+
+## Tests
+
+Run the dependency-free cancel-dialog regression check:
+
+```bash
+node tests/cancel-dialog.test.js
+```

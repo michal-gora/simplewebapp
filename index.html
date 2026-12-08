@@ -38,7 +38,7 @@
     <form id="ideaForm" method="dialog">
       <div class="dialog-header">
         <h2 id="dialogTitle">New idea</h2>
-        <button class="icon-button" value="cancel" type="submit" aria-label="Close">×</button>
+        <button id="closeIdeaBtn" class="icon-button" type="button" aria-label="Close">×</button>
       </div>
       <input id="ideaId" type="hidden">
       <label>Title <input id="ideaTitle" required maxlength="80" placeholder="A clear, memorable title"></label>
@@ -47,7 +47,7 @@
       <label>Attachment <input id="ideaAttachment" type="file"></label>
       <div id="attachmentPreview"></div>
       <div class="dialog-actions">
-        <button id="cancelBtn" class="secondary" value="cancel" type="submit">Cancel</button>
+        <button id="cancelBtn" class="secondary" type="button">Cancel</button>
         <button class="primary" value="default" type="submit">Save idea</button>
       </div>
     </form>
