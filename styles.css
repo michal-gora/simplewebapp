@@ -51,11 +51,12 @@ button { border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor:
 .secondary { background: #eef1f6; color: var(--ink); padding: 11px 16px; }
 .icon-button { width: 36px; height: 36px; background: transparent; color: var(--muted); font-size: 24px; }
 
-.idea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.idea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: stretch; gap: 16px; }
 .idea-card {
   display: flex;
   flex-direction: column;
   min-height: 220px;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
@@ -64,9 +65,9 @@ button { border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor:
 }
 .idea-card h2 { margin: 0 0 8px; font-size: 19px; }
 .description { margin: 0 0 12px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 0; }
 .tag { border-radius: 999px; background: #efedff; color: #5044b2; padding: 5px 9px; font-size: 12px; font-weight: 800; }
-.card-actions { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.card-actions { display: flex; align-items: center; flex-shrink: 0; gap: 8px; border-top: 1px solid var(--line); margin-top: auto; padding-top: 12px; }
 .vote { min-width: 58px; background: #f0f2f7; color: var(--ink); padding: 9px; }
 .vote.voted { background: #e4e1ff; color: var(--accent-dark); }
 .text-button { background: transparent; color: var(--muted); padding: 9px 6px; }
