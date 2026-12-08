@@ -13,10 +13,44 @@ const sortSelect = document.querySelector("#sortSelect");
 
 function loadIdeas() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    if (!Array.isArray(parsed)) return [];
+    const normalized = parsed.map(migrateIdea).filter(Boolean);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    return normalized;
   } catch {
     return [];
   }
+}
+
+function migrateIdea(idea) {
+  if (!idea || typeof idea !== "object") return null;
+  let content = typeof idea.content === "string" ? idea.content.trim() : "";
+  if (!content) {
+    const title = typeof idea.title === "string" ? idea.title.trim() : "";
+    const description = typeof idea.description === "string" ? idea.description.trim() : "";
+    content = [title, description].filter(Boolean).join("\n\n");
+  }
+  const parts = splitContent(content);
+  return {
+    ...idea,
+    content,
+    title: parts.title,
+    description: parts.description,
+    tags: Array.isArray(idea.tags) ? idea.tags.filter(tag => typeof tag === "string") : [],
+    notes: typeof idea.notes === "string" ? idea.notes : "",
+    votes: Number.isFinite(idea.votes) ? idea.votes : 0,
+    voted: Boolean(idea.voted),
+    createdAt: Number.isFinite(idea.createdAt) ? idea.createdAt : Date.now()
+  };
+}
+
+function splitContent(content) {
+  const clean = String(content || "").trim();
+  const lines = clean.split(/\r?\n/);
+  const title = (lines.shift() || "").trim();
+  const description = lines.join("\n").trim();
+  return { title: title || "Untitled idea", description };
 }
 
 function saveIdeas() {
@@ -37,8 +71,7 @@ function visibleIdeas() {
   const query = searchInput.value.trim().toLowerCase();
   let result = ideas.filter(idea =>
     !query ||
-    idea.title.toLowerCase().includes(query) ||
-    idea.description.toLowerCase().includes(query) ||
+    idea.content.toLowerCase().includes(query) ||
     idea.tags.some(tag => tag.toLowerCase().includes(query))
   );
 
@@ -57,8 +90,8 @@ function render() {
 
   grid.innerHTML = items.map(idea => `
     <article class="idea-card">
-      <h2>${escapeHtml(idea.title)}</h2>
-      ${idea.description ? `<p class="description">${escapeHtml(idea.description)}</p>` : ""}
+      <h2>${escapeHtml(splitContent(idea.content).title)}</h2>
+      ${splitContent(idea.content).description ? `<p class="description">${escapeHtml(splitContent(idea.content).description)}</p>` : ""}
       ${idea.attachment ? `<a class="attachment" href="${idea.attachment.data}" download="${escapeHtml(idea.attachment.name)}">📎 ${escapeHtml(idea.attachment.name)}</a>` : ""}
       ${idea.tags.length ? `<div class="tags">${idea.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
       <div class="card-actions">
@@ -74,14 +107,13 @@ function render() {
 function openIdeaDialog(idea = null) {
   document.querySelector("#dialogTitle").textContent = idea ? "Edit idea" : "New idea";
   document.querySelector("#ideaId").value = idea?.id || "";
-  document.querySelector("#ideaTitle").value = idea?.title || "";
-  document.querySelector("#ideaDescription").value = idea?.description || "";
+  document.querySelector("#ideaContent").value = idea?.content || "";
   document.querySelector("#ideaTags").value = idea?.tags.join(", ") || "";
   document.querySelector("#ideaAttachment").value = "";
   pendingAttachment = idea?.attachment || null;
   showAttachmentPreview(pendingAttachment);
   ideaDialog.showModal();
-  document.querySelector("#ideaTitle").focus();
+  document.querySelector("#ideaContent").focus();
 }
 
 function showAttachmentPreview(attachment) {
@@ -112,19 +144,20 @@ ideaForm.addEventListener("submit", event => {
   if (!ideaForm.reportValidity()) return;
 
   const id = document.querySelector("#ideaId").value;
-  const title = document.querySelector("#ideaTitle").value.trim();
-  const description = document.querySelector("#ideaDescription").value.trim();
+  const content = document.querySelector("#ideaContent").value.trim();
+  const parts = splitContent(content);
   const tags = document.querySelector("#ideaTags").value
     .split(",").map(tag => tag.trim()).filter(Boolean);
 
   if (id) {
     const idea = ideas.find(item => item.id === id);
-    Object.assign(idea, { title, description, tags, attachment: pendingAttachment });
+    Object.assign(idea, { content, title: parts.title, description: parts.description, tags, attachment: pendingAttachment });
   } else {
     ideas.push({
       id: crypto.randomUUID(),
-      title,
-      description,
+      content,
+      title: parts.title,
+      description: parts.description,
       tags,
       attachment: pendingAttachment,
       notes: "",
@@ -170,7 +203,7 @@ grid.addEventListener("click", event => {
   } else if (button.dataset.action === "edit") {
     openIdeaDialog(idea);
   } else if (button.dataset.action === "delete") {
-    if (confirm(`Delete "${idea.title}"?`)) ideas = ideas.filter(item => item.id !== idea.id);
+    if (confirm(`Delete "${splitContent(idea.content).title}"?`)) ideas = ideas.filter(item => item.id !== idea.id);
   }
   saveIdeas();
   render();

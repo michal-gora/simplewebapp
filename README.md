@@ -26,4 +26,5 @@ Run the dependency-free cancel-dialog regression check:
 
 ```bash
 node tests/cancel-dialog.test.js
+node tests/combined-content.test.js
 ```
